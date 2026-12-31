@@ -1,0 +1,9 @@
+# reports that the check writes
+check_report*.md
+claims_to_check*.md
+# Python leftovers
+__pycache__/
+*.pyc
+# keys never go in here
+.env
+*key*.txt
