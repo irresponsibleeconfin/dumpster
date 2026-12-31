@@ -1,0 +1,9 @@
+﻿house,sponsor_class,sponsor,mode,field_start,field_end,published,n,ballot,kmt_nominee,dpp_candidate,tpp_candidate,dpp_pct,kmt_pct,tpp_pct,other_pct,undecided_pct,real_ticket,source,note
+TVBS,media,TVBS,dual,,2027-10-10,2027-10-10,1100,three-way,TEST A,TEST DPP,TEST TPP,35,33,15,,17,,MADE UP for testing,MADE UP for testing
+TVBS,media,TVBS,dual,,2027-10-10,2027-10-10,1100,three-way,TEST B,TEST DPP,TEST TPP,41,24,18,,17,,MADE UP for testing,MADE UP for testing
+聯合報,media,聯合報,dual,,2027-10-02,2027-10-02,1050,three-way,TEST A,TEST DPP,TEST TPP,32,32,14,,22,,MADE UP for testing,MADE UP for testing
+ETtoday,media,ETtoday,online,,2027/9/28,2027/9/28,1500,three-way,TEST A,TEST DPP,TEST TPP,36,37,13,,14,,MADE UP for testing,MADE UP for testing
+鏡新聞,media,鏡新聞,dual,,2027-09-20,2027-09-20,,two-way,TEST A,TEST DPP,,43,38,,,19,,MADE UP for testing,MADE UP for testing
+美麗島電子報,media,美麗島電子報,landline,,2027-10-12,2027-10-12,1070,three-way,TEST A,TEST DPP,TEST TPP,40,29,14,,17,,MADE UP for testing,MADE UP for testing
+美麗島電子報,media,美麗島電子報,landline,,2027-10-12,2027-10-12,1070,three-way,TEST B,TEST DPP,TEST TPP,46,19,18,,17,,MADE UP for testing,MADE UP for testing
+TVBS,media,TVBS,dual,,2027-10-10,2027-10-10,1100,joint ticket,TEST A,TEST DPP,,40,45,,,15,no,MADE UP for testing,MADE UP for testing

@@ -1,0 +1,11 @@
+# pages that a run writes
+engine/results*/
+engine/validation/
+# the back-test data is not part of this copy
+data/
+# Python leftovers
+__pycache__/
+*.pyc
+# keys never go in here
+.env
+*key*.txt

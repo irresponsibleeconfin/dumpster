@@ -1,0 +1,4 @@
+# keep every byte as it is: the engine prints a fingerprint of these files
+*.bat -text
+*.csv -text
+*.py -text
