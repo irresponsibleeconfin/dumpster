@@ -1,4 +1,5 @@
 # -*- coding: utf-8 -*-
+# Copyright (c) 2026 不負責任 Research (irresponsibleeconfin@gmail.com). MIT License: keep this line when you copy the file.
 """
 Tests of check_run.py. Run them after every change to the script:
 

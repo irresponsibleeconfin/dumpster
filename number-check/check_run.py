@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
+# Copyright (c) 2026 不負責任 Research (irresponsibleeconfin@gmail.com). MIT License: keep this line when you copy the file.
 """
 check_run.py -- checks the numbers of a research run against its ledger and against the sources.
 Version 2, 31 December 2026: adds like with like (S11), editions that move together, gaps to try again, and rows below a blank line.

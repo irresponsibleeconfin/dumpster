@@ -42,3 +42,7 @@ It has to end with "0 wrong".
 | 2.1 | 31 December 2026 | Reads an older text with newer passages. Reads ledger rows below a blank line, which earlier versions skipped |
 | 2 | 31 December 2026 | Three new rules: search gaps again, move all figures of a publication to the same edition, compare like with like |
 | 1 | 31 December 2026 | First version |
+
+## Licence
+
+MIT, copyright 2026 不負責任 Research (irresponsibleeconfin@gmail.com). You may use, change and share the code. Keep the copyright line with every copy.
