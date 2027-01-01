@@ -1,0 +1,18 @@
+{
+ "work": "example-20270101",
+ "title": "Objections: an example",
+ "readers": 2,
+ "intro": "From the logic check of a made-up essay, strongest first. Accept or reject each one. A reason is optional.",
+ "about": "An example of a ruling sheet: two invented objections to an invented essay, each with its quotes and a suggestion, to accept or reject with a tap.",
+ "objections": [
+  {"title": "One cause is given for two different falls", "kind": "contradiction", "strength": "A", "rows": "KJ1, S2", "found_by": 2,
+   "quotes": [["Rent alone explains the fall in sales.", "KJ1"], ["Sales fell before the rent went up.", "2.1"]],
+   "why": "A rise in rent cannot explain a fall that came first.",
+   "suggestion": "Choose between the two, or say which part of the fall the rent explains."},
+  {"title": "\"All shops\" rests on three", "kind": "too strong", "strength": "B", "rows": "S3", "found_by": 1,
+   "quotes": [["All shops in the street lost customers.", "3, Judgement"], ["| Baker | Butcher | Florist |", "3.1, table"]],
+   "why": "The table counts three of the nine shops. The other six may have gained.",
+   "suggestion": "Say \"the three shops that we counted\".",
+   "counter": "Another reader dropped this: the text says that the other shops gave no figures."}
+ ]
+}

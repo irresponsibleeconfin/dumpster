@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>__TITLE__</title>
+<meta name="claude:search" content="__ABOUT__">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#e9eaec,#141517);--ink:light-dark(#101113,#eceded);--mute:light-dark(#55585e,#a3a7ae);--line:light-dark(#c3c6cb,#34373c);--card:light-dark(#f7f7f8,#1d1f22);--hot:light-dark(#d63f00,#ff6a2b);--on:light-dark(#fff,#101113)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Geist,system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+main,header>div{max-width:820px;margin:auto;padding-inline:16px}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.05;font-weight:500;margin:0 0 10px}
+h2{font-size:20px;line-height:1.25;font-weight:600;margin:4px 0 12px}
+p{margin:0 0 10px}small,.meta{font-size:13.5px;color:var(--mute)}
+button{font:inherit;font-weight:500;color:inherit;background:none;border:1.5px solid var(--ink);border-radius:6px;min-height:44px;padding:0 16px;cursor:pointer}
+button[aria-pressed=true],.solid{background:var(--ink);color:var(--on)}
+:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+<style>
+header{padding:28px 0 18px}
+#scale{display:flex;align-items:flex-end;gap:1px;height:62px;margin:20px 0 6px;border-bottom:1.5px solid var(--ink)}
+#scale i{flex:1;background:var(--line);height:34%}#scale i.A{height:100%}#scale i.B{height:66%}
+#scale i.accepted{background:var(--ink)}#scale i.rejected{background:none;border:1px solid var(--mute);border-bottom:0}#scale i.now{background:var(--hot)}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.key{display:flex;flex-wrap:wrap;gap:4px 18px}
+</style>
+<header><div>
+<h1>__N__ objections to rule on</h1>
+<p>__INTRO__</p>
+<div id="scale" role="img" aria-label="One tick for each objection: tall for A, middle for B, short for C"></div>
+<div class="key"><small>Tall: A, a Key Judgment or the verdict (__A__)</small><small>Middle: B, a section or a test (__B__)</small><small>Short: C, one passage (__C__)</small></div>
+<div class="row" id="pick"></div>
+</div></header>
+<style>
+article{background:var(--card);border-radius:8px;padding:18px 16px 16px;margin:0 0 14px;scroll-margin-top:12px}
+article.ruled{background:none;box-shadow:inset 0 0 0 1.5px var(--line)}
+blockquote{margin:0 0 10px;padding:10px 12px;background:var(--bg);border-radius:6px}article.ruled blockquote{background:var(--card)}
+blockquote small{display:block;margin-top:2px}
+.act{display:flex;gap:8px;margin-top:14px}.act button{flex:1;max-width:190px}
+input{display:block;width:100%;margin-top:10px;font:inherit;min-height:44px;padding:0 12px;border:1.5px solid var(--line);border-radius:6px;background:var(--bg);color:inherit}
+input[hidden]{display:none}#none{padding:30px 0}
+</style>
+<main id="list"></main>
+<style>
+#bar{position:fixed;inset:auto 0 0 0;background:var(--ink);color:var(--on);padding:10px 16px calc(10px + env(safe-area-inset-bottom))}
+#bar>div{max-width:820px;margin:auto;display:flex;align-items:center;gap:8px}#bar p{flex:1;margin:0;line-height:1.25}#bar small{color:inherit;opacity:.8;display:block}
+#bar button{border-color:currentColor;white-space:nowrap;padding:0 12px}#next{background:var(--hot);border-color:var(--hot)!important;color:light-dark(#fff,#101113)}
+</style>
+<div id="bar"><div><p><span id="count"></span><small id="state">Loading your rulings</small></p><button id="next">Next open</button><button id="copy">Copy</button></div></div>
+<script type="application/json" id="data">__DATA__</script>
+<script>
+{
+const D=JSON.parse(document.getElementById('data').textContent),$=i=>document.getElementById(i),KEY='rulings-__WORK__';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let S={},show='all',openOnly=false,db=null,asked=false;const busy={},again={},timers={},dirty={};
+try{S=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+const ruled=id=>S[id]&&S[id].r&&S[id].r!=='open';
+let tally='',note='Loading your rulings';const tell=()=>{$('state').textContent=tally+'. '+note},say=t=>{note=t;tell()};
+$('scale').innerHTML=D.map(o=>`<i class="${o.s}" id="t-${o.id}"></i>`).join('');
+$('list').innerHTML=D.map(o=>`<article id="${o.id}"><div class="meta">${o.n} \u00b7 strength ${o.s} \u00b7 ${esc(o.k)} \u00b7 rows ${esc(o.r)} \u00b7 raised by ${o.b} of __NCHECK__ checkers${o.e?', and by the blind rebuild':''}</div><h2>${esc(o.t)}</h2>${o.q.map(q=>`<blockquote>${esc(q[0])}<small>${esc(q[1])}</small></blockquote>`).join('')}<p>${esc(o.w)}</p><p><strong>Suggestion.</strong> ${esc(o.f)}</p>${o.c?`<p class="meta">${esc(o.c)}</p>`:''}<div class="act"><button data-r="accepted" aria-pressed="false">Accept</button><button data-r="rejected" aria-pressed="false">Reject</button></div><input id="n-${o.id}" aria-label="Reason for objection ${o.n}, optional" placeholder="Reason, optional" maxlength="400" hidden></article>`).join('')+'<p id="none" hidden>Nothing left in this view.</p>';
+const kinds=[['all','All'],['A','A'],['B','B'],['C','C']];
+$('pick').innerHTML=kinds.map(k=>`<button data-s="${k[0]}" aria-pressed="${k[0]==='all'}">${k[1]}</button>`).join('')+'<button id="only" aria-pressed="false">Open only</button>';
+function paint(){let a=0,r=0,first=null;for(const o of D){const v=S[o.id]||{},k=ruled(o.id)?v.r:'';if(k==='accepted')a++;if(k==='rejected')r++;if(!k&&!first)first=o.id;const e=$(o.id),i=$('n-'+o.id);e.classList.toggle('ruled',!!k);e.querySelectorAll('.act button').forEach(b=>{const on=b.dataset.r===k;b.setAttribute('aria-pressed',on);b.textContent=on?(k==='accepted'?'Accepted':'Rejected'):(b.dataset.r==='accepted'?'Accept':'Reject')});i.hidden=!k;if(document.activeElement!==i)i.value=v.note||'';$('t-'+o.id).className=o.s+(k?' '+k:'')}
+if(first)$('t-'+first).classList.add('now');$('count').textContent=`${a+r} of ${D.length} ruled`;tally=`${a} accepted, ${r} rejected`;tell();$('next').disabled=!first;return first}
+function filter(){let n=0;for(const o of D){const h=(show!=='all'&&o.s!==show)||(openOnly&&ruled(o.id));$(o.id).hidden=h;if(!h)n++}$('none').hidden=n>0}
+async function save(id){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(!db){dirty[id]=1;say(asked?'Kept on this device only. Use Copy.':'Kept on this device, connecting');return}if(busy[id]){again[id]=1;return}busy[id]=1;dirty[id]=0;say('Saving');try{const v=S[id];await db.doc('rulings/'+id).set({n:+id.slice(1),r:v.r,note:v.note||''});say('Saved')}catch(e){say('Not saved online. Use Copy.')}busy[id]=0;if(again[id]){again[id]=0;save(id)}}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.act button');if(!b)return;const id=b.closest('article').id,v=S[id]||{};S[id]={r:v.r===b.dataset.r?'open':b.dataset.r,note:v.note||''};paint();save(id)});
+$('list').addEventListener('input',e=>{const i=e.target;if(!i.id.startsWith('n-'))return;const id=i.id.slice(2);S[id]={r:(S[id]||{}).r||'open',note:i.value};dirty[id]=1;clearTimeout(timers[id]);timers[id]=setTimeout(()=>save(id),700)});
+$('pick').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='only'){openOnly=!openOnly;b.setAttribute('aria-pressed',openOnly)}else{show=b.dataset.s;$('pick').querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x===b))}filter()});
+$('next').addEventListener('click',()=>{const o=D.find(o=>!ruled(o.id)&&(show==='all'||o.s===show))||D.find(o=>!ruled(o.id));if(!o)return;if($(o.id).hidden){show='all';$('pick').querySelectorAll('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.s==='all'));filter()}$(o.id).scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})});
+$('copy').addEventListener('click',async()=>{const w=r=>D.filter(o=>ruled(o.id)&&S[o.id].r===r).map(o=>o.n+(S[o.id].note?` (${S[o.id].note})`:'')).join(', ')||'none',t=`Rulings on __WORK__\nAccepted: ${w('accepted')}\nRejected: ${w('rejected')}\nOpen: ${D.filter(o=>!ruled(o.id)).map(o=>o.n).join(', ')||'none'}`;try{await navigator.clipboard.writeText(t);say('Copied')}catch(e){say('Copy was refused here')}});
+paint();filter();
+(async()=>{let d=null;try{d=self.claude&&claude.use?await claude.use('db'):null}catch(e){}asked=true;if(!d){say('Kept on this device only. Use Copy.');return}db=d;for(const id of Object.keys(dirty))if(dirty[id])save(id);const late=setTimeout(()=>say('Saved rulings not reached yet'),10000);d.collection('rulings').onSnapshot(s=>{if(!s.metadata.fromCache){clearTimeout(late);say('Saved')}s.docs.forEach(x=>{const v=x.data();if(v&&!busy[x.id]&&!dirty[x.id]&&document.activeElement!==$('n-'+x.id))S[x.id]={r:v.r,note:v.note||''}});paint()},()=>{clearTimeout(late);say('Not saved online. Use Copy.')});for(const id of Object.keys(S))if(ruled(id)&&$(id)){const g=await d.doc('rulings/'+id).get().catch(()=>null);if(g&&!g.exists&&!g.metadata.fromCache)save(id)}})();
+}
+</script></body></html>

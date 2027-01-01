@@ -1,0 +1,10 @@
+# real lists and finished pages hold text that is not published
+*.json
+!example.json
+index.html
+# Python leftovers
+__pycache__/
+*.pyc
+# keys never go in here
+.env
+*key*.txt
