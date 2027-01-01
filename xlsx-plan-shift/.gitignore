@@ -1,0 +1,9 @@
+# workbooks and instructions hold personal data
+*.xlsx
+*.json
+# Python leftovers
+__pycache__/
+*.pyc
+# keys never go in here
+.env
+*key*.txt
