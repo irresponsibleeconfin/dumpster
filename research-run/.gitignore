@@ -1,0 +1,17 @@
+# drafts, ledgers and reports hold text that is not published
+*draft*.md
+ledger.md
+check_report.md
+claims_to_check.md
+argument_table.md
+logic_check*.md
+logic_worklist.md
+runlog_*.md
+pulls/
+data/
+# Python leftovers
+__pycache__/
+*.pyc
+# keys never go in here
+.env
+*key*.txt
