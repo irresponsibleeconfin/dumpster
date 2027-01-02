@@ -21,7 +21,8 @@ Scripts that carry an essay on China's trade from one month's customs data to th
 | `check_refs_chinatrade_v2.py` | Checks that every source in the reference list is cited in the text, and counts sources by type |
 | `audit_text_chinatrade_v2.sh` | Counts what the house rules forbid in a text, such as vague words and tables without a source |
 | `list_numbers_chinatrade_v2.py` | Lists every number in the sentences of the essay, with the tables and evidence files that hold the same number. A number found in neither is checked first |
-| `recheck_text_chinatrade_v2.py` | Works out 433 numbers of the text again from the data, and stops if one differs in its last digit |
+| `recheck_text_chinatrade_v2.py` | Works out 439 numbers of the text again from the data, and stops if one differs in its last digit |
+| `check_numbers_chinatrade_v2.py` | The independent check. Works out the numbers of the finished essay again, straight from the workbooks: tables, sentences, chart captions and the values behind the charts. A number that comes from an article or a release is compared with the note taken from it. With `--plant 50` it also puts 50 wrong numbers into a copy of the essay and counts how many it finds |
 
 ## Use them
 
@@ -37,6 +38,7 @@ python check_refs_chinatrade_v2.py references.md section1.md section2.md
 bash audit_text_chinatrade_v2.sh essay.md
 python list_numbers_chinatrade_v2.py essay.md numbers.csv evidence1.md evidence2.md
 python recheck_text_chinatrade_v2.py
+python check_numbers_chinatrade_v2.py --plant 50
 ```
 
 Python 3.10 with `pandas`, `numpy` and `openpyxl` for the data, `matplotlib` and `Pillow` for the charts, and `reportlab` for the chart PDF. The other scripts need nothing beyond Python itself.
@@ -47,6 +49,8 @@ Python 3.10 with `pandas`, `numpy` and `openpyxl` for the data, `matplotlib` and
 - The scan proves that a number is old. It does not prove that a number stands in the right sentence.
 - The chart script checks about sixty numbers against the text, not all of them.
 - The recheck reads the same data files as the tables, so it is not an independent check. It leaves out figures that come from a release or an article.
+- The number check shares no sums with the other scripts. It proves that a number follows from the workbooks or stands in the notes. It does not prove that a note was read correctly from its source, or that a sentence claims no more than its numbers show: a second reader checks that.
+- The number check and the recheck name the lines of this edition of the essay. The next edition needs new lists of sums; the part that reads the workbooks can stay.
 - Goods sent through Hong Kong are moved to their final destination with an assumed re-export margin of 23%. That is an estimate.
 
 ## Licence

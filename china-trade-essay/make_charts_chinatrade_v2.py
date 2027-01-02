@@ -204,7 +204,7 @@ CAPS = {
         f"{_CSRC}; this essay's calculations. {_CJO}"),
     2: ("Figure 2. Shares of China's exports by destination region, 2015 to January–November 2026, % of the total. "
         "The United States fell from 19.2% in 2018 to 10.5% in January–November 2026 and ASEAN rose from 12.8% to "
-        "18.8%; Hong Kong and Macau took 9.0% in 2025 and 10.7% in 2026. "
+        "18.8%; Hong Kong and Macau took 9.0% in 2025 and 10.7% in January–November 2026. "
         f"{_CSRC}; this essay's calculations. {_CJO}"),
     3: ("Figure 3. Shares of China's exports to the United States, ASEAN and the EU-27, as recorded and after the Hong "
         "Kong adjustment at a 23% re-export margin, 2015 to January–November 2026, %. The adjusted American share is "
@@ -215,18 +215,19 @@ CAPS = {
     4: ("Figure 4. Similarity of China's export basket to each region with its basket to the United States, "
         "Finger–Kreinin index from 0 to 100 across HS chapters, 2015 to January–November 2026. ASEAN rose from 71.2 in "
         "2018 to 77.3 in 2024 and fell to 70.4 in January–November 2026; the world excluding the United States fell "
-        "from 81.7 in 2018 to 75.5. Source: this essay's analysis of GACC (2026a) HS 2-digit data, retrieved 6 and "
+        "from 81.7 in 2018 to 75.5 in January–November 2026. Source: this essay's analysis of GACC (2026a) HS 2-digit data, retrieved 6 and "
         f"31 December 2026. The index is an upper bound at HS 2-digit. {_CJO}"),
     5: ("Figure 5. China's exports by goods group, 2015 to January–November 2026, US$ bn. Electronics rose from "
-        "US$1,015.2bn in 2025 to US$1,279.5bn in eleven months of 2026; textiles and apparel held near US$390bn a year "
-        "(US$390.4bn in 2025). Vehicles include electric cars; other is agri-food, energy, ores and gold. "
+        "US$1,015.2bn in 2025 to US$1,279.5bn in eleven months of 2026; textiles and apparel rose from US$361.5bn in "
+        "2018 to US$438.7bn in 2022 and were US$390.4bn in 2025. Vehicles include electric cars; other is agri-food, energy, ores and gold. "
         f"{_CSRC}; this essay's chapter grouping. {_CJO}"),
     6: ("Figure 6. Electric-car exports by type (Panel A) and by destination region (Panel B), 2015 to "
         "January–November 2026, US$ bn. In January–November 2026 plug-in hybrids earned US$40.8bn (+116.3%) and "
         "battery-electric cars US$53.7bn (+64.1%); the EU-27 bought US$26.5bn. HS 870360, 870370 and 870380. "
         f"{_CSRC}. {_CJO}"),
     7: ("Figure 7. China's imports by goods group, 2015 to January–November 2026, US$ bn. Energy imports peaked at "
-        "US$535.7bn in 2022; vehicle imports fell from US$113.2bn in 2018 to US$60.0bn in 2025; electronics reached "
+        "US$535.7bn in 2022; imports of vehicles, aircraft and ships, electric cars apart, fell from US$113.2bn in 2018 to "
+        "US$60.0bn in 2025 (the layer drawn adds electric cars, under US$4bn in every year); electronics reached "
         f"US$840.7bn in eleven months of 2026. {_CSRC}; this essay's chapter grouping. {_CJO}"),
     8: ("Figure 8. China's trade balance by goods group, 2015 to January–November 2026, US$ bn; the line is the total "
         "balance. The chemicals balance crossed zero in 2020 and reached US$131.3bn in 2025; vehicles, including "
@@ -524,7 +525,7 @@ def fig3():
     ylabel(ax, "% of China's exports")
     hs, ls = ax.get_legend_handles_labels()
     legend(ax, handles=hs + jo_handles("line"), loc="lower left", ncol=2)
-    title(ax, "The Hong Kong adjustment narrows the US decline but does not reverse it (% of China's exports)")
+    title(ax, "The Hong Kong adjustment deepens the US decline slightly (% of China's exports)")
     save(fig, 3, footnote(fig, FOOT[3]))
 
 
@@ -555,7 +556,7 @@ def fig5():
     layers = [(s("elec"), BLUE, "Electrical and electronics"), (s("mach"), LBLUE, "Machinery and instruments"),
               (add(s("veh"), s("ev")), GREEN, "Vehicles, incl. electric cars"), (s("chem"), PURPLE, "Chemicals"),
               (s("met"), GREY, "Metals"), (s("tex"), AMBER, "Textiles and apparel"),
-              (s("furn"), LRED, "Furniture, toys and other"), (s("uncl"), RED, "Unclassified (chapter 98)"),
+              (s("furn"), LRED, "Furniture, toys and other"), (s("uncl"), RED, "Unclassified (chapters 98-99)"),
               (add(s("agri"), s("en"), s("ore"), s("gold")), LGREY, "Other: agri-food, energy, ores, gold")]
     pos, _ = plot_stack(ax, layers)
     period_axis(ax)

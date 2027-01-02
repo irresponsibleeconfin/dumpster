@@ -63,9 +63,12 @@ exgold = lambda p: bal(p, "w") - bal(p, "g", GOLD)
 
 # ------------------------------------------------------------------ section 0, Key Judgments
 ck(5, "8.6", pct(x5 - m5, x6 - m6)); ck(5, "1,160.1", x6 - m6); ck(5, "19.7", pct(exgold(A), exgold(B))); ck(5, "1,365.6", exgold(B))
-ck(7, "23.4", pct(x5, x6)); ck(7, "4.5", (x6 / x5 / 1.181 - 1) * 100); ck(7, "8.0", x6 / x5 / 1.0451 / 1.094 * 100 - 100)
+ck(7, "23.4", pct(x5, x6))
 ck(9, "68.1", (change("E", ELEC) + change("E", MACH)) / dx * 100); ck(9, "56.9", (change("I", ELEC) + change("I", MACH)) / dm * 100)
-ck(9, "362.7", change("E", ELEC)); ck(9, "275.9", change("I", ELEC))
+ck(9, "362.7", change("E", ELEC)); ck(9, "275.9", change("I", ELEC)); ck(9, "142.2", change("E", ELEC) + change("E", MACH) - change("I", ELEC) - change("I", MACH)); ck(9, "91.9", dx - dm)
+ck(9, "89", (V(B, "I", "pg", KOREA, ELEC) - V(A, "I", "pg", KOREA, ELEC)) / (V(B, "I", "p", KOREA) - V(A, "I", "p", KOREA)) * 100)
+adjusted = pack("F03_shares_reported_vs_adjusted")                  # the American share after the Hong Kong adjustment
+ck(11, "20.4", float(adjusted["United States HK-adjusted 23%"][list(adjusted.values())[0].index("2018")])); ck(11, "10.8", float(adjusted["United States HK-adjusted 23%"][-1]))
 made = [CHEM, EV, ELEC, FURN, MACH, METAL, VEH, TEXT_, NODETAIL]
 shift = lambda g: bal(FULL, "g", g) - bal("2018", "g", g)
 ck(15, "829.2", bal(FULL, "w") - bal("2018", "w")); ck(15, "1,122", sum(shift(g) for g in made)); ck(15, "293", -sum(shift(g) for g in (ENERGY, ORES, FOOD, GOLD)))
@@ -79,7 +82,7 @@ gulf, fuel = nov("I", "rg", ME, ENERGY), nov("I", "g", ENERGY)
 ck(19, "38.8", gulf[1] / fuel[1] * 100)
 H = {k: [float(x) if x else None for x in r[1:]] for k, r in pack("T15b_hk_anatomy_like_for_like").items() if k}
 onward, trips, own, gap, line = (H[k] for k in ("onward_to_third_countries_23pct", "round_trips_to_Mainland_23pct", "hk_own_use", "hk_gap", "reported_exports_to_HK"))
-ck(21, "448.1", V(B, "E", "p", HK)); ck(21, "148.8", V(B, "E", "p", HK) - V(A, "E", "p", HK)); ck(21, "140.2", trips[1]); ck(21, "122.2", gap[1]); ck(21, "79", trips[4] + gap[4]); ck(21, "17.3", onward[3]); ck(21, "122.9", onward[1])
+ck(21, "448.1", V(B, "E", "p", HK)); ck(21, "148.8", V(B, "E", "p", HK) - V(A, "E", "p", HK)); ck(21, "140.2", trips[1]); ck(21, "122.2", gap[1]); ck(21, "51.3", trips[2]); ck(21, "34.5", trips[4]); ck(21, "65.7", gap[2]); ck(21, "44.2", gap[4]); ck(21, "17.3", onward[3]); ck(21, "122.9", onward[1])
 ck(25, "1,068.2", x5 - m5)
 
 # ------------------------------------------------------------------ sections 1 and 2
@@ -87,7 +90,7 @@ ck(33, "1,160.1", x6 - m6); ck(33, "23.4", pct(x5, x6)); ck(33, "30.2", pct(m5, 
 ck(86, "4,212.5", x6); ck(86, "3,052.4", m6); ck(86, "27.5", (x6 - m6) / x6 * 100); ck(86, "31.3", (x5 - m5) / x5 * 100)
 ck(117, "225.8", V(FULL, "E", "w") - V("2022", "E", "w")); ck(117, "342.2", bal(FULL, "w") - bal("2022", "w")); ck(133, "1,045.0", V("2022", "E", "w") - V("2019", "E", "w"))
 ck(139, "83.2", like("E", "g", EV)); ck(139, "18", 100 - (1 + like("E", "g", EV) / 100) / 2.23 * 100)
-ck(143, "1.0795", x6 / x5 / 1.0451 / 1.094); ck(145, "20.0", bal(FULL, "w") - (x6 - m6)); ck(145, "111.9", bal(FULL, "w") - (x5 - m5))
+ck(143, "1.234", x6 / x5); ck(145, "20.0", bal(FULL, "w") - (x6 - m6)); ck(145, "111.9", bal(FULL, "w") - (x5 - m5))
 
 # ------------------------------------------------------------------ section 3
 amer, world = nov("E", "p", US), nov("E", "w")
@@ -255,7 +258,7 @@ ck(786, "17.9", like("E", "r", EU)); ck(786, "4.9", like("I", "r", EU)); ck(786,
 ck(827, "536.5", sum(shift(g) for g in (VEH, EV, CHEM, FURN, TEXT_))); ck(832, "205.6", V(B, "I", "p", REIMP)); ck(832, "83.5", like("I", "p", REIMP)); ck(836, "299.5", bal(B, "r", US)); ck(836, "280.3", bal(FULL, "r", US)); ck(838, "0.5", V("2015", "E", "c", "98")); ck(838, "114.3", V(FULL, "E", "c", "98")); ck(838, "9.3", -like("E", "c", "98"))
 ck(839, "80.4", -bal("2022", "r", ME)); ck(839, "44.9", bal(B, "r", ME)); ck(841, "395.4", spread(A, "I", {REIMP})[0]); ck(841, "453.0", spread(B, "I", {REIMP})[0]); ck(851, "11.0", amer[1] / world[1] * 100); ck(851, "10.2", amer[0] / world[0] * 100)
 for r, v in ((US, "14.2"), (EU, "17.4"), ("ASEAN", "32.0")):
-    ck(1024, v, pct(V(A, "E", "r", r) + moved[A, r], V(B, "E", "r", r) + moved[B, r]), r)
+    ck(1026, v, pct(V(A, "E", "r", r) + moved[A, r], V(B, "E", "r", r) + moved[B, r]), r)
 
 print(f"{done} figures recomputed; wrong {len(wrong)}; not in the named line {len(absent)}")
 for x in wrong:
