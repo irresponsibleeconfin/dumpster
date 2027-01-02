@@ -1,0 +1,11 @@
+# data and essay files stay out
+*.xlsx
+*.csv
+*.md
+!README.md
+# Python leftovers
+__pycache__/
+*.pyc
+# keys never go in here
+.env
+*key*.txt
